@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { 
+            width: 250px; 
+            padding: 20px; 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; 
+            text-align: center; 
+            margin: 0;
+            background: #fff;
+        }
+        #title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #111;
+            margin-bottom: 20px;
+        }
+        .input-group {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            padding: 4px;
+            margin-bottom: 15px;
+            background: #fafafa;
+        }
+        #link-input {
+            flex: 1;
+            border: none;
+            outline: none;
+            padding: 8px;
+            font-size: 13px;
+            background: transparent;
+        }
+        #paste-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            color: #555;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+        }
+        #paste-btn:hover { color: #e60023; }
+        #download-btn {
+            width: 100%;
+            padding: 10px;
+            background: #e60023;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        #download-btn:hover { background: #b60019; }
+        #status { margin-top: 15px; font-size: 13px; font-weight: 500; }
+        .spinner { display: none; margin: 10px auto; width: 24px; height: 24px; border: 3px solid #f3f3f3; border-top: 3px solid #e60023; border-radius: 50%; animation: spin 1s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+    <div id="title">Pinterest API Downloader</div>
+
+    <div class="input-group">
+        <input type="text" id="link-input" placeholder="Paste Pinterest Link...">
+        <button id="paste-btn" title="Paste from clipboard">
+            <!-- Paste Clipboard SVG Icon -->
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+            </svg>
+        </button>
+    </div>
+
+    <button id="download-btn">Download Video</button>
+
+    <div class="spinner" id="spinner"></div>
+    <div id="status"></div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

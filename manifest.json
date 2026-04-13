@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Pinterest API Downloader",
+  "version": "2.0",
+  "description": "Download Pinterest videos programmatically by dragging links into the icon popup or right-clicking.",
+  "permissions": [
+    "contextMenus",
+    "downloads",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "*://*.pinterest.com/*",
+    "*://*.pinimg.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  }
+}
